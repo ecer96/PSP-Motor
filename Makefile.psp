@@ -1,0 +1,11 @@
+# El juego para la PSP (lo usa herramientas/exportar_psp.sh, que lo compila en build/psp).
+TARGET = motor
+OBJS = $(patsubst %.c,%.o,$(wildcard nucleo/*.c nucleo/comps/*.c juego/*.c juego/psp/*.c plataforma/psp/*.c scripts/*.c))
+INCDIR = nucleo plataforma/psp juego
+CFLAGS = -O2 -G0 -Wall -std=gnu11 $(EXTRA)
+SFOFLAGS = -s DISC_ID=MPSP00001
+LIBS = -lpspgum -lpspgu -lpspdmac -lm
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = $(TITULO)
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak

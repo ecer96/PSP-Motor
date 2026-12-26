@@ -1,0 +1,35 @@
+escena 1
+cielo 0.620 0.780 0.950
+niebla 30.00 70.00
+
+entidad Suelo
+  pos 0 0 0
+  rot 0 0 0
+  esc 1 1 1
+  comp Suelo ancho=40 largo=40 color=0.470,0.740,0.330 limite=1
+fin
+
+entidad Personaje
+  pos 0 0 3
+  rot 0 180 0
+  esc 0.5 1.2 0.5
+  comp Forma forma=2 color=0.950,0.550,0.250 contorno=1
+  comp Jugador vel_caminar=1.6 vel_correr=4.2 radio=0.3
+  comp CamaraSeguir distancia=10 inclinacion=40 giro=0 suave=6
+fin
+
+entidad Cubo
+  pos -2.5 0 -1
+  rot 0 30 0
+  esc 1.5 1.5 1.5
+  comp Forma forma=0 color=0.850,0.600,0.400 contorno=1
+  comp Colision radio=0.6
+fin
+
+entidad Esfera
+  pos 2.5 0 -1
+  rot 0 0 0
+  esc 1 1 1
+  comp Forma forma=1 color=0.450,0.650,0.950 contorno=1
+  comp Saltarin altura=1 velocidad=4
+fin
